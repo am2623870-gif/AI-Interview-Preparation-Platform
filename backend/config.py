@@ -10,4 +10,7 @@ class Config:
 
     SQLALCHEMY_TRACK_MODIFICATIONS = False
 
-    JWT_SECRET_KEY = "change-this-secret-key"
+    JWT_SECRET_KEY = os.getenv(
+        "JWT_SECRET_KEY",
+        "development-secret-key"
+    )
