@@ -12,7 +12,7 @@ def create_app():
     # Load configuration
     app.config.from_object(Config)
 
-    # Enable CORS for the React frontend
+    # Enable CORS
     CORS(app)
 
     # Initialize database
@@ -27,6 +27,10 @@ def create_app():
 
     app.register_blueprint(auth_bp)
     app.register_blueprint(interview_bp)
+
+    # Create database tables
+    with app.app_context():
+        db.create_all()
 
     # Home route
     @app.route("/")
@@ -49,9 +53,6 @@ app = create_app()
 
 
 if __name__ == "__main__":
-    with app.app_context():
-        db.create_all()
-
     app.run(
         debug=True,
         port=5000
